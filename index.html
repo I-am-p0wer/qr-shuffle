@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#10141c">
+<title>QR SHUFFLE</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: #10141c;
+  color: #e8edf4;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+  padding: 20px 14px;
+}
+
+.container {
+  max-width: 430px;
+  margin: auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  font-size: 25px;
+  letter-spacing: 4px;
+  margin: 0;
+}
+
+.header p {
+  color: #8793a5;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-top: 8px;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  color: #aab5c4;
+  font-size: 13px;
+}
+
+#moves {
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.board {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 3px;
+  background: #252d39;
+  padding: 4px;
+  border-radius: 12px;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.tile {
+  background-color: #293342;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+
+.tile img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  object-fit: fill;
+}
+
+.empty {
+  background: #111720;
+  border: 1px dashed #475365;
+  border-radius: 4px;
+}
+
+.tile:active {
+  filter: brightness(1.15);
+}
+
+.last-section {
+  margin-top: 24px;
+}
+
+.last-title {
+  font-size: 12px;
+  color: #8794a6;
+  letter-spacing: 3px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.last-piece {
+  width: 100%;
+  max-width: 130px;
+  aspect-ratio: 1 / 1;
+  margin: auto;
+  background: #293342;
+  border: 1px solid #48576b;
+  border-radius: 10px;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.last-piece img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.last-piece.dragging {
+  opacity: 0.5;
+  transform: scale(0.95);
+}
+
+.last-piece.used {
+  display: none;
+}
+
+.last-label {
+  color: #647387;
+  text-align: center;
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+.controls {
+  margin-top: 20px;
+}
+
+button {
+  width: 100%;
+  background: #263548;
+  color: #e6edf5;
+  border: 1px solid #3c4d61;
+  padding: 14px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+button:active {
+  background: #35485e;
+}
+
+.footer {
+  text-align: center;
+  color: #586577;
+  font-size: 10px;
+  margin-top: 25px;
+  letter-spacing: 2px;
+}
+
+.drag-ghost {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  width: 90px;
+  height: 90px;
+  opacity: 0.9;
+  border-radius: 6px;
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+}
+
+.drag-ghost img {
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 360px) {
+  body {
+    padding: 15px 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <header class="header">
+    <h1>QR SHUFFLE</h1>
+    <p>RECONSTRUCT THE SIGNAL</p>
+  </header>
+
+  <div class="stats">
+    <span>MOVES</span>
+    <span id="moves">0</span>
+  </div>
+
+  <div id="board" class="board"></div>
+
+  <div class="last-section">
+    <div class="last-title">LAST PIECE</div>
+
+    <div class="last-piece" id="lastPiece">
+      <img id="lastImage" src="" alt="Last piece">
+    </div>
+
+    <div class="last-label">
+      The final piece goes in the bottom-right corner.
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="shuffleBtn">SHUFFLE AGAIN</button>
+  </div>
+
+  <div class="footer">
+    MOVE THE PIECES · REBUILD THE QR
+  </div>
+
+</div>
+
+<script>
+
+const LAST_PIECE = "0o6e9xbr.png";
+
+const TILES = [
+  "b36uf7e0.png",
+  "inuefukb.png",
+  "rhaijqpo.png",
+  "pt345sg1.png",
+  "n6ifjkxw.png",
+  "9wntixvx.png",
+  "huarpqqv.png",
+  "fs5sns75.png",
+  "l7ikx93s.png",
+  "1mc94nzp.png",
+  "309soem7.png",
+  "gxji25sd.png",
+  "gm5jdni8.png",
+  "9od4rl8u.png",
+  "cnpkem7z.png"
+];
+
+const board = document.getElementById("board");
+const movesDisplay = document.getElementById("moves");
+const lastPiece = document.getElementById("lastPiece");
+const lastImage = document.getElementById("lastImage");
+
+let cells = [];
+let moves = 0;
+let lastUsed = false;
+
+lastImage.src = "tiles/" + LAST_PIECE;
+
+function initBoard() {
+  cells = [];
+
+  for (let i = 0; i < 15; i++) {
+    cells.push(i);
+  }
+
+  cells.push(-1);
+
+  render();
+}
+
+function render() {
+
+  board.innerHTML = "";
+
+  cells.forEach((tile, index) => {
+
+    const cell = document.createElement("div");
+
+    if (tile === -1) {
+
+      cell.className = "empty";
+      cell.dataset.index = index;
+
+    } else {
+
+      cell.className = "tile";
+      cell.dataset.index = index;
+
+      const img = document.createElement("img");
+
+      const filename = tile === 15
+        ? LAST_PIECE
+        : TILES[tile];
+
+      img.src = "tiles/" + filename;
+      img.draggable = false;
+
+      cell.appendChild(img);
+    }
+
+    cell.addEventListener("click", () => {
+      moveTile(index);
+    });
+
+    board.appendChild(cell);
+  });
+}
+
+function moveTile(index) {
+
+  if (lastUsed) return;
+
+  const emptyIndex = cells.indexOf(-1);
+
+  if (!isAdjacent(index, emptyIndex)) return;
+
+  [cells[index], cells[emptyIndex]] =
+    [cells[emptyIndex], cells[index]];
+
+  moves++;
+
+  movesDisplay.textContent = moves;
+
+  render();
+}
+
+function isAdjacent(a, b) {
+
+  const rowA = Math.floor(a / 4);
+  const colA = a % 4;
+
+  const rowB = Math.floor(b / 4);
+  const colB = b % 4;
+
+  return (
+    Math.abs(rowA - rowB) +
+    Math.abs(colA - colB)
+  ) === 1;
+}
+
+function shuffle() {
+
+  cells = [
+    0, 1, 2, 3,
+    4, 5, 6, 7,
+    8, 9, 10, 11,
+    12, 13, 14, -1
+  ];
+
+  let previous = -1;
+
+  for (let i = 0; i < 250; i++) {
+
+    const empty = cells.indexOf(-1);
+
+    const neighbors = [];
+
+    if (empty >= 4) {
+      neighbors.push(empty - 4);
+    }
+
+    if (empty < 12) {
+      neighbors.push(empty + 4);
+    }
+
+    if (empty % 4 !== 0) {
+      neighbors.push(empty - 1);
+    }
+
+    if (empty % 4 !== 3) {
+      neighbors.push(empty + 1);
+    }
+
+    const candidates = neighbors.filter(
+      n => n !== previous
+    );
+
+    const next =
+      candidates[
+        Math.floor(Math.random() * candidates.length)
+      ];
+
+    [cells[empty], cells[next]] =
+      [cells[next], cells[empty]];
+
+    previous = empty;
+  }
+
+  moves = 0;
+  movesDisplay.textContent = moves;
+
+  lastUsed = false;
+
+  lastPiece.classList.remove("used");
+  lastPiece.classList.remove("dragging");
+  lastPiece.style.display = "block";
+
+  render();
+}
+
+let dragging = false;
+let ghost = null;
+
+lastPiece.addEventListener("pointerdown", (e) => {
+
+  if (lastUsed) return;
+
+  dragging = true;
+
+  lastPiece.classList.add("dragging");
+
+  ghost = document.createElement("div");
+  ghost.className = "drag-ghost";
+
+  const img = document.createElement("img");
+  img.src = lastImage.src;
+
+  ghost.appendChild(img);
+  document.body.appendChild(ghost);
+
+  moveGhost(e.clientX, e.clientY);
+
+  lastPiece.setPointerCapture(e.pointerId);
+});
+
+lastPiece.addEventListener("pointermove", (e) => {
+
+  if (!dragging) return;
+
+  moveGhost(e.clientX, e.clientY);
+});
+
+lastPiece.addEventListener("pointerup", (e) => {
+
+  if (!dragging) return;
+
+  dragging = false;
+
+  lastPiece.classList.remove("dragging");
+
+  if (ghost) {
+    ghost.remove();
+    ghost = null;
+  }
+
+  const target = document.elementFromPoint(
+    e.clientX,
+    e.clientY
+  );
+
+  const cell = target?.closest(".empty");
+
+  if (cell) {
+    insertLastPiece(Number(cell.dataset.index));
+  }
+});
+
+lastPiece.addEventListener("pointercancel", () => {
+
+  dragging = false;
+
+  lastPiece.classList.remove("dragging");
+
+  if (ghost) {
+    ghost.remove();
+    ghost = null;
+  }
+});
+
+function moveGhost(x, y) {
+
+  if (!ghost) return;
+
+  ghost.style.left = x + "px";
+  ghost.style.top = y + "px";
+}
+
+function insertLastPiece(index) {
+
+  if (lastUsed) return;
+
+  if (index !== 15) return;
+
+  if (cells[index] !== -1) return;
+
+  cells[index] = 15;
+
+  lastUsed = true;
+
+  lastPiece.classList.add("used");
+
+  moves++;
+
+  movesDisplay.textContent = moves;
+
+  render();
+}
+
+document.getElementById("shuffleBtn")
+  .addEventListener("click", shuffle);
+
+shuffle();
+
+</script>
+
+</body>
+</html>
