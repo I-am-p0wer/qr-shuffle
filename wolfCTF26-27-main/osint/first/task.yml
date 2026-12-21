@@ -1,0 +1,17 @@
+name: first
+canonicalName: first
+category: osint
+authors: []
+tags: []
+difficulty: easy
+status: draft
+description: |
+descriptionJa: |
+flag:
+  type: dynamic
+  template: "wolf{example_{{dynamic}}}"
+attachment:
+  enabled: false
+  dynamic: false
+remote:
+  enabled: false

@@ -1,0 +1,152 @@
+\page
+\section{Encoding and validation}\label{sec:wire}
+Let $w$ be the smallest positive integer such that $256^w\ge\ell$.
+Write $\operatorname{raw}(X)$ for the concatenation of the four row-major
+entries of $X$, each written in exactly $w$ octets, most significant octet
+first, using the least nonnegative residue. For each mark independently set
+\begin{equation}
+ \operatorname{enc}([X])=
+ \min_{\rm lex}\{\operatorname{raw}(X),\operatorname{raw}(-X)\}.
+\end{equation}
+The operation $\operatorname{Pack}$ concatenates these strings in the
+order $a,b,c,d,t$. A single record occupies $20w$ octets. The concatenation
+of thirteen records occupies $260w$ octets before any application framing.
+There is no length tag between marks.
+
+\begin{algorithm}[H]
+\caption{Reading one marked record}\label{alg:read}
+\begin{algorithmic}[1]
+\Require Octet string $s$, field modulus $\ell$, reference table $\mathcal T$
+\Ensure A candidate phase or $\bot$
+\If{$|s|\ne20w$} \State \Return $\bot$ \EndIf
+\For{each consecutive $4w$-octet piece $z$ of $s$}
+ \State Parse four unsigned entries, rejecting any entry at least $\ell$
+ \State Form the row-major matrix $X$ over $K$
+ \If{$\det X\ne1$ or $\operatorname{enc}([X])\ne z$} \State \Return $\bot$ \EndIf
+\EndFor
+\State Name the parsed matrices $A,B,C,D,T$ in order
+\If{some $X\in\{A,B,C,D\}$ has $X^2\ne-I$} \State \Return $\bot$ \EndIf
+\If{$T\in\{\pm I\}$ or $T^{13}\notin\{\pm I\}$} \State \Return $\bot$ \EndIf
+\If{$ABCDT\notin\{\pm I\}$} \State \Return $\bot$ \EndIf
+\State \Return the index of $f(A,B,C,D,T)$ in $\mathcal T$, or $\bot$ if absent
+\end{algorithmic}
+\end{algorithm}
+For a product such as $ABCDT$ the test against $\{\pm I\}$ is essential.
+A canonical encoding chooses signs independently. A valid product of
+the original lifts need not retain its sign after serialization.
+
+\paragraph{Reference checks.}
+At initialization, verify $U^{13}=I$, $U\ne I$, $[U]=[AB]$ and the
+conditions of Lemma~\ref{lem:period} in the reference basis. Compute
+$\mathcal T$ by iterating the twist thirteen times. Check the return to
+the original record and distinctness of the rows before using the table.
+An arbitrary record that passes Algorithm~\ref{alg:read} has the stated
+local orders and a candidate phase. Membership in a prescribed generating
+distribution is a separate question.
+
+\paragraph{Sampling frames.}
+One can sample an ordered first row uniformly among the $\ell^2-1$
+nonzero vectors. For each such row the determinant equation cuts out
+an affine line of exactly $\ell$ choices for the second row. Choosing
+uniformly on that line gives a uniform element of $\SL(K)$. The two
+opposite lifts of every projective frame are equally likely.
+
+\page
+\section{A worked instance}\label{sec:kat}
+Take $p=211$ and $\ell=53$. Then $\pi^2=-211\equiv1\pmod{53}$ on the
+torsion module. In particular all 53-torsion points are rational over
+$\F_{211^2}$. We use $\nu=2$ since $2^{26}=-1$ in $K$, and put
+$u=2^4=16$. The inverse of $u$ is $10$. All entries below are in $K$.
+\[
+ A=\mat{0}{1}{52}{0},\quad B=\mat{0}{43}{16}{0},\quad
+ C=\mat{1}{1}{51}{52},\quad D=\mat{1}{3}{17}{52},\quad
+ T=\mat{3}{21}{31}{23}.
+\]
+Direct multiplication gives $AB=\operatorname{diag}(16,10)$ and
+$ABCDT=I$. Both $AB$ and $T$ have order thirteen. For example
+$\tr(T)=26$ and the recurrence $t_{n+1}=26t_n-t_{n-1}$ with
+$t_0=2,t_1=26$ computes the traces of the powers of $T$.
+
+\begin{table}[H]\centering
+\caption{Character table for the marked example. The right half
+continues the row indices of the left half. Each entry is a squared trace.}\label{tab:chars}
+\begin{tabular}{@{}r rrrr@{\qquad\qquad}r rrrr@{}}\toprule
+$k$&$ac$&$ad$&$bc$&$bd$&$k$&$ac$&$ad$&$bc$&$bd$\\\midrule
+0 &9&37&24&44 &7 &15&52&9&37\\
+1 &46&46&15&52 &8 &52&15&46&46\\
+2 &37&9&52&15 &9 &44&24&37&9\\
+3 &7&17&44&24 &10&25&1&7&17\\
+4 &4&36&25&1 &11&36&4&4&36\\
+5 &1&25&36&4 &12&17&7&1&25\\
+6 &24&44&17&7 &&&&&\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Known answers.}
+Spaces below delimit marks for printing. The three lines give $(k,e,H)$
+equal to $(0,0,I)$, $(0,1,I)$, and $(3,1,\mat{1}{5}{0}{1})$ respectively.
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Record & Octets in hexadecimal\\\midrule
+I & \texttt{00013400 000a2500 01013334 01031134 03151f17}\\
+II & \texttt{00021a00 00142d00 01023434 01062334 032a2a17}\\
+III & \texttt{0a1d022b 012b2034 04240131 11162324 012e2a19}\\\bottomrule
+\end{tabular}
+\end{center}
+In record I the canonical representative of $B$ is $-B$. The stored
+product is $-I$. In record III the first two marks change even though
+the same upper triangular frame acts on both. The four comparison values
+are $(7,17,44,24)$, as in row three.
+
+\paragraph{Checks across layers.}
+Start with the impulse in Section~\ref{sec:mixer}. Set $e_{12}=1$ and
+the other directions to zero. With all starting letters equal to A,
+the last slot has $(k,h)=(3,1)$, so the indicated frame gives record III.
+Changing only the last starting letter to B decreases that phase to two.
+This small change tests the side on which a reflection is composed.
+
+\paragraph{Parameter status.}
+The example fits in single-octet field entries so that all three records
+can be checked by hand. Its purpose is reproducibility. The count of
+thirteen reference phases is independent of the bit length of $p$.
+
+\page
+\section{Related work and limitations}
+\paragraph{Transfer and group actions.}
+Chou and Orlandi \cite{simple} study a group-based protocol for oblivious
+transfer. The random-output convention used here follows the interface
+described in \cite{roted}. The semi-commutative masking framework of
+de Saint Guilhem et al.\ \cite{mask} studies group actions and isogenies
+in the construction of transfer protocols. In our experiment the only
+operation on transfer outputs is a deterministic transformation followed
+by fresh basis selection. Consequently the existence of that framework
+does not supply a security theorem for the records defined here.
+
+\paragraph{Characters and coverings.}
+Goldman's account \cite{goldman} describes trace coordinates over the
+complex numbers. Our four words were selected for the specific finite
+family of Section~\ref{sec:twist}. Their separation test is an enumeration
+of thirteen phases. The presentation in Section~\ref{sec:marks} follows
+the orbifold signature convention in \cite{sig}. The curve used here gives
+a direct way to check the signature without a classification of automorphism
+groups.
+
+\paragraph{Limitations.}
+The reference family assumes a fixed order on the four half-turns.
+Forgetting that order changes the comparison problem. Allowing arbitrary
+permutations of the slots also changes the meaning of the cyclic filter,
+whose coefficients refer to a distinguished forward direction. Finally,
+surface transport, torsion frames and transfer tapes are distinct types
+of data. The complex curve is used to specify a presentation once. A live
+round requires only arithmetic in two small prime fields, binary direction
+bits and access to the ideal interface.
+
+\section{Conclusion}
+The degree-thirteen quotient supplies the elliptic curve whose torsion
+carries the five marked transports. A twist changes two of the transports,
+while an observer changes all five at once. For the worked instance one
+word separates every phase. The remaining words check the order of the
+marks. The full replay in Appendix~\ref{app:block} connects this local
+calculation to the thirteen outputs of the cyclic filter.
+
+{\small\setlength{\bibitemsep}{1pt}\printbibliography}

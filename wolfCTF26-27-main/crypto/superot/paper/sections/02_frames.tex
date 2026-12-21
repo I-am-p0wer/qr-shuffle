@@ -1,0 +1,210 @@
+\page
+\section{Transport and descent}\label{sec:transport}
+Replace each peripheral loop by a path to its mark, a small circuit, and
+the return path. A spanning tree may be shared by the five paths. We
+compose matrices in written order, using row vectors for path transport.
+An edge $u\to v$ carries $P_{uv}\in G$ and its reverse carries the inverse.
+In frames $H_v\in G$ the stored edge becomes
+\begin{equation}\label{eq:gauge}
+ P'_{uv}=H_u^{-1}P_{uv}H_v.
+\end{equation}
+Interior frame factors cancel on multiplication. A circuit based at $o$
+therefore changes by conjugation by $H_o$. Transport along the tree
+identifies the data with a tuple $\tuple=(A,B,C,D,T)$ at $o$. Uppercase
+letters now denote lifts of holonomies. The third lift $C$ will be clear
+from context.
+
+\begin{definition}
+A marked tuple is admissible when the five projective orders are exactly
+$2,2,2,2,13$ in that order and $ABCDT\in\{I,-I\}$. Two tuples are
+frame-equivalent when a single element of $G$ conjugates the five
+projective entries of one to those of the other.
+\end{definition}
+
+\input{sections/02a_tree}
+\subsection{Central signs}
+Choose representatives $L(g)$ of a projective representation of $\Gamma$
+with $L(1)=I$. The discrepancy
+\[
+ c(g,h)=L(g)L(h)L(gh)^{-1}\in\mu_2=\{I,-I\}
+\]
+satisfies $c(g,h)c(gh,j)=c(h,j)c(g,hj)$ by associativity. Changing signs
+of representatives multiplies $c$ by a coboundary. The corresponding
+class in $H^2(\Gamma,\mu_2)$ measures the obstruction to a homomorphic lift \cite{conrad}. At a half-turn the value $c(a,a)=-I$ survives both choices of lift.
+This local observation also explains why we check the product relation
+projectively.
+
+\subsection{Comparison on the surface}
+Let $\Lambda=\pi_1(C)$ and write $Q=\Gamma/\Lambda$. To compare sign
+conventions on two covers, take the quotient of their factor sets.
+We call the corresponding central extension a difference extension.
+A splitting over $\Lambda$ is equivariant when conjugation by any lift of
+$g\in\Gamma$ takes the chosen lift of $x\in\Lambda$ to that of $gxg^{-1}$.
+
+\begin{proposition}[Equivariant descent]\label{prop:desc}
+A central extension of $\Gamma$ by $\mu_2$ admitting an equivariant
+splitting over $\Lambda$ has zero class in $H^2(\Gamma,\mu_2)$.
+\end{proposition}
+\begin{proof}
+The chosen image of $\Lambda$ is normal and meets $\mu_2$ trivially.
+Dividing by it gives an extension of $Q$. Its rotation generator has a
+unique lift of order thirteen, say $R$. Conjugation by a lift $S$ of the
+reflection takes $R$ to $R^{-1}$ by uniqueness. It remains to compare the two sheets of the intermediate
+cover $C/\langle r\rangle$. Let $j$ be the chosen splitting and $F_S$
+the identification of its image with the reflected image. Equivariance
+gives, for a lift $s_0\in\Gamma$ of a reflection of order two in $\Gamma$,
+\[
+ F_S(j(x))=j(s_0xs_0^{-1}),\qquad
+ F_S^2(j(x))=j(x)\quad(x\in\Lambda).
+\]
+Here we may take $s_0=a$ after naming the reflection. As $F_S$ fixes
+the central signs, the same equality holds on the whole inverse image
+of $\Lambda$. In the quotient by $j(\Lambda)$ the return identification
+therefore has multiplier $+1$. This is the remaining factor $S^2$ in
+the presentation of the extension of $Q$. The two normalized lifts thus
+define a section over $Q$, which pulls back to the desired section.
+\end{proof}
+
+The distinction between an arbitrary splitting and an equivariant one is
+important in a tree implementation. A choice on a single sheet need not
+agree with the choices transported from its neighbours.
+
+\paragraph{Dependence on the cover.}
+If $j_1$ and $j_2$ are two splittings over $\Lambda$, then
+$\theta(x)=j_2(x)j_1(x)^{-1}$ lies in the central kernel. Moving the
+central factors past the lifts shows $\theta(xy)=\theta(x)\theta(y)$.
+Equivariance of both splittings implies that $\theta$ is fixed under the
+deck action. Conversely any invariant character $\Lambda\to\mu_2$ tweaks
+an equivariant splitting into another one. Thus whenever the set of
+equivariant choices is nonempty it is a torsor under
+$\operatorname{Hom}(\Lambda,\mu_2)^Q$. This description does not single
+out a preferred sign convention on the edges of a graph.
+
+\page
+\section{A separating twist of period thirteen}\label{sec:twist}
+A small circle enclosing the first two marks has holonomy $[AB]$.
+Cut along this circle and change the frame on just one side by a power
+of its holonomy. This operation preserves the seam because its two
+boundary maps commute. It changes the comparison of paths that cross
+the cut.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Latex]
+\draw[thick] (0,0) ellipse (5.9 and 1.51);
+\fill[black!6] (-3.05,0) ellipse (2.04 and 1.12);
+\draw[dashed,thick] (-3.05,0) ellipse (2.04 and 1.12);
+\foreach \x/\y/\z in {-4/.2/a,-2.1/-.23/b,2/.72/c,4/-.26/d,1.48/-.8/t}{
+ \draw[gray] (0,0)--(\x,\y);
+ \draw[->] (\x+.24,\y) arc(0:315:.24);
+ \fill (\x,\y) circle (1.5pt) node[above=8pt] {$\z$};}
+\fill (0,0) circle(1.7pt) node[above=2pt] {$o$};
+\node at (-3.13,-.75) {\small $\ad(U^k)$};
+\node at (4.02,.63) {\small fixed};
+\end{tikzpicture}
+\caption{The cut separates $a,b$ from $c,d,t$. The dashed boundary
+represents the word $ab$ up to the choice of the path to the seam.}
+\end{figure}
+
+Assume that $[AB]$ has order thirteen. Let $U$ be its odd-order lift and
+write $\ad(H)X=HXH^{-1}$. For $k\in\F_{13}$ put
+\begin{equation}\label{eq:twist}
+ \tuple_k=(\ad(U^k)A,\ad(U^k)B,C,D,T).
+\end{equation}
+This definition makes sense for exponent classes. Its first two factors
+multiply to $AB$. In particular, the lifted product including its sign
+survives every twist. Let $N=\operatorname{diag}(\nu,1)$ for a fixed
+nonsquare $\nu\in K^\times$ and set
+\[
+ L(k,e)=\ad(N^e)\tuple_k,\qquad (k,e)\in\F_{13}\times\F_2 .
+\]
+Here and below an operator acts componentwise on a tuple. The matrix $N$
+is used to construct a record before the observer chooses a frame.
+Conjugating by it preserves the determinant of each entry. Moreover $N^2$
+differs from an element of $\SL(K)$ by a scalar, so changing an integer
+representative of $e$ amounts to a frame change.
+
+\begin{lemma}[Period]\label{lem:period}
+Suppose $U=\operatorname{diag}(u,u^{-1})$ with $u$ of order thirteen,
+$A$ has zero diagonal and nonzero off-diagonal entries, and all four
+entries of $C$ are nonzero. The thirteen marked tuples $\tuple_k$ lie in
+distinct $\PGL(K)$-orbits.
+\end{lemma}
+\begin{proof}
+A projective conjugator between two phases centralizes $[U]$. It must
+centralize the odd-order lift, hence is diagonal. Since it fixes $[C]$,
+the nonzero diagonal entries of $C$ exclude the negative sign. Its
+off-diagonal entries then force the conjugator to be scalar. Equality of
+the first entries up to sign gives $u^{2(k-j)}=\pm1$. The order is odd
+and $2$ is a unit modulo thirteen, whence $k=j$.
+\end{proof}
+
+The same calculation shows that the projective stabilizer is trivial.
+The requirement on $C$ prevents an observer from absorbing the twist by
+a second change of frame on the fixed side.
+
+\framefigure
+\page
+\section{Comparing records by their characters}\label{sec:compare}
+Let $W$ be a word in the five marked generators and their inverses.
+Write $\chi_W(\tuple)=\tr(W(\tuple))^2$. Each generator sign contributes
+a scalar sign to the word, so $\chi_W$ is well defined on projective
+records. This is the two-dimensional identity
+$\tr(\ad_0 X)=\tr(X)^2-1$ in another form, where $\ad_0$ is conjugation
+on trace-zero matrices. Indeed conjugation on the full matrix space has
+trace $\tr(X)\tr(X^{-1})$, and the scalar line contributes one.
+
+\paragraph{Choice of words.}
+For $X,Y$ of determinant one, Cayley--Hamilton gives
+\[
+ \tr(XY)+\tr(XY^{-1})=\tr(X)\tr(Y).
+\]
+As in the trace coordinates of \cite{goldman}, an order of multiplication
+must be retained when reducing longer words. We use the ordered list
+\begin{equation}\label{eq:words}
+ f=(\chi_{ac},\chi_{ad},\chi_{bc},\chi_{bd}).
+\end{equation}
+We require a finite check on the reference tuple. The thirteen rows
+$f(\tuple_k)$ must be pairwise distinct. This hypothesis avoids a
+genericity assumption about reductions of complex character varieties.
+We call such a table separating.
+
+\begin{theorem}[Frame comparison]\label{thm:comp}
+For a separating table, two records sampled from the family $L(k,e)$
+with arbitrary observer frames are frame-equivalent if and only if their
+four coordinates in \eqref{eq:words} agree.
+\end{theorem}
+\begin{proof}
+Necessity follows from invariance of trace. For sufficiency remove the
+observer frames. The two rows agree, so the phases coincide. The remaining
+change of basis is $P=N^{e'-e}$ and intertwines all five lifts exactly.
+Let $z^2=\det P$ in a splitting field and set $V=z^{-1}P$. This has
+determinant one and induces the same intertwiner on the traceless
+algebra. For the field Frobenius $\sigma$, the two square roots of
+$\det P$ give $\sigma(V)=\pm V$. Hence the projective class of the
+normalized frame is fixed by $\sigma$. Descending this class gives a
+frame in $\PSL(K)$, as required. Reinstating the observer frames
+preserves the conclusion.
+\end{proof}
+
+\begin{corollary}\label{cor:count}
+Thirteen rows suffice for a catalogue with one representative of every
+frame-equivalence class in the family.
+\end{corollary}
+
+\paragraph{Comparison cost.}
+For a stored edge record, transport to a common base first. Each coordinate
+can then be evaluated from a four-term dot product followed by one square.
+For example, for row-major entries $x_i,y_i$ indexed from zero,
+\[
+ \chi_{XY}=(x_0y_0+x_1y_2+x_2y_1+x_3y_3)^2.
+\]
+Thus the four-word comparison uses sixteen field multiplications, twelve
+additions and four squarings after transport. It needs no eigenvectors.
+Changing just the order of the two letters in one of these words is
+invisible to the comparison, whereas replacing one of the letters by
+a different mark changes the query.
+
+\paragraph{Scope of the catalogue.}
+The claim concerns members of the declared family. A match in a table of
+thirteen rows does not certify that arbitrary input matrices satisfy the
+peripheral relations. We check those relations separately.

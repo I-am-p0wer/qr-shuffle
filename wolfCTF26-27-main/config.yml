@@ -1,0 +1,12 @@
+event:
+  name: WolfCTF26-27
+categories: [crypto, web, pwn, rev, forensics, osint, misc, blockchain, hardware, ai]
+difficulties: [welcome, beginner, easy, medium, hard, insane, evil]
+flag:
+  prefix: wolf
+  length: 16
+scoring:
+  type: dynamic
+  initial: 500
+  minimum: 100
+  decay: 50

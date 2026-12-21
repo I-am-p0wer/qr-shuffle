@@ -1,0 +1,45 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[top=24mm,bottom=25mm,left=24mm,right=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,booktabs,tabularx,microtype}
+\usepackage{tikz,algorithm,algpseudocode,float}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[hidelinks,pdfauthor={WolfCTF, fictional proceedings},pdftitle={SuperOT -- Dihedral Rotations on a Five-Point Orbifold}]{hyperref}
+\usepackage[backend=biber,style=numeric,sorting=nyt,giveninits=true,maxbibnames=10]{biblatex}
+\addbibresource{sources.bib}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\SL}{\mathrm{SL}_2}
+\newcommand{\GL}{\mathrm{GL}_2}
+\newcommand{\PSL}{\mathrm{PSL}_2}
+\newcommand{\PGL}{\mathrm{PGL}_2}
+\newcommand{\orb}{\mathcal{O}}
+\newcommand{\rot}{\mathcal{F}_{\mathrm{ROT}}}
+\newcommand{\tuple}{\mathbf{X}}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\boldsymbol{\iota}}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\page}{\clearpage}
+\algrenewcommand\algorithmicrequire{\textbf{Input}}
+\algrenewcommand\algorithmicensure{\textbf{Output}}
+\makeatletter
+\renewcommand{\theHALG@line}{\thealgorithm.\arabic{ALG@line}}
+\makeatother
+\raggedbottom
+\linespread{1.105}
+\input{sections/figures}
+\begin{document}
+\input{sections/01_geometry}
+\input{sections/01c_basis}
+\input{sections/02_frames}
+\input{sections/02b_char}
+\input{sections/03_protocol}
+\input{sections/04_vectors}
+\appendix
+\input{sections/05_appendices}
+\end{document}

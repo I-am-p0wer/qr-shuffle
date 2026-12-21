@@ -1,0 +1,232 @@
+\page
+\section{Signed words and local normalization}\label{app:signs}
+This appendix describes the signs that arise when projective records
+are multiplied. The distinction matters even for two edges of a tree.
+All exponents on signs in this appendix lie in $\F_2$.
+
+\subsection{A factor set from the byte order}
+For $g\in G$ let $\lambda(g)$ be the lift selected by the byte rule of
+Section~\ref{sec:wire}. In particular $\lambda(1)=I$. Define $\delta$ by
+\begin{equation}\label{eq:delta}
+ \lambda(g)\lambda(h)=(-1)^{\delta(g,h)}\lambda(gh).
+\end{equation}
+The left-hand side has determinant one and represents $gh$, so the bit
+exists and is unique. Evaluating the product of three lifts with both
+parenthesizations shows
+\[
+ \delta(g,h)+\delta(gh,k)=\delta(h,k)+\delta(g,hk).
+\]
+If the preferred lift at $g$ changes by $(-1)^{q(g)}$, with $q(1)=0$,
+then the bit changes by $q(g)+q(h)+q(gh)$. This is the coboundary formula
+in additive notation. It also gives a way to compare two conventions for
+encoding a mark without assuming that their preferred lifts agree.
+
+\begin{lemma}[Path signs]\label{lem:path}
+Write $p_0=1$, $p_i=g_1\cdots g_i$. The sign accumulated when multiplying
+the preferred lifts of the $g_i$ is
+$\sum_{i=1}^n\delta(p_{i-1},g_i)$. For a closed word with $p_n=1$, a
+change of convention alters this sum by $\sum_i q(g_i)$.
+\end{lemma}
+\begin{proof}
+Insert \eqref{eq:delta} once per edge, keeping the preferred lift of the
+partial product on the right. The terms $q(p_{i-1})+q(p_i)$ telescope
+to $q(1)+q(p_n)=0$ for a closed word.
+\end{proof}
+
+\subsection{Counting representatives of a marked tuple}
+There are $2^5$ independent choices of signs before normalization.
+Suppose $[AB]$ has order thirteen. Requiring $T^{13}=I$ fixes one bit.
+Requiring $(AB)^{13}=I$ fixes the sum of the first two bits. Requiring
+$ABCDT=I$ fixes the sum of the third and fourth bits once the other
+constraints are in place. All three requirements are consistent since
+each eliminates a previously free coordinate.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+Cumulative requirement & Free signs & Choices\\\midrule
+Projective relations only &5&32\\
+Odd lift at $t$ &4&16\\
+Odd lift at the seam &3&8\\
+Positive total product &2&4\\\bottomrule
+\end{tabular}
+\end{center}
+The four remaining choices differ by simultaneous negation within
+either pair. None changes the square of a half-turn. This is a local
+count of representatives of five marks. A homomorphic lift would also
+have to satisfy the four order-two relations in the linear group.
+
+\page
+\section{The distribution seen by a single observer}\label{app:cov}
+We spell out the probability space used in the transfer experiment.
+Let $\mathcal A=\F_{13}\rtimes\F_2$ with the direction bit acting by
+inversion. Write $\mathcal B=\mathcal A^{13}$ for an ordered block.
+Sampling a uniform input block uses thirteen independent calls to the ideal
+interface. Replaying a particular block requires only the selected
+letters and the observer frames.
+
+\subsection{Conditioning on a transfer tape}
+For a fixed choice vector $\beta$ and any $y\in\mathcal B$,
+\[
+ \Pr[(M_{j,b_j})_j=y\mid b=\beta]
+ =\prod_{j=0}^{12}\Pr[M_{j,\beta_j}=y_j]=26^{-13}.
+\]
+The same formula holds after fixing the unselected letters, since every
+call uses two independent draws with replacement. Fixing the sender's
+entire tape is different. Conditional on that tape, a position has at
+most two possible values and sometimes only one.
+
+\begin{proposition}[Two-slot law]
+Fix the starting block and the choice vector. At any two distinct
+positions the resulting labels $(k_j,h_j)$ are independent uniform
+letters of $\mathcal A$.
+\end{proposition}
+\begin{proof}
+First condition also on the selected directions $e$. Each selected
+phase remains uniform, independently of all the others. By
+Lemma~\ref{lem:local} the two mixed translations have joint mass
+$13^{-2}$ at each ordered pair. Adding their signed starting phases
+permutes pairs, so that mass is independent of the conditioning on $e$.
+For prescribed output directions exactly one value of the two selected
+bits is possible and its probability is $1/4$. Multiplying gives
+$26^{-2}$.
+\end{proof}
+
+\subsection{Relabelling the slots}
+Let $(Rx)_j=x_{-j}$, with the subscript read modulo thirteen. A uniform
+change of origin commutes with the filter since $S^a M=M S^a$. In
+contrast, $RSR=S^{-1}$ gives
+\[
+ RMR=I+3S^{-1}-4S^{-4}.
+\]
+Thus a change of orientation must reverse the offsets as well as the
+data. A reflection in the alphabet acts on a single vertex and leaves
+the slot order fixed. These are independent operations.
+
+\paragraph{A paired replay test.}
+Write $B(x,e,v,d)$ for the ordered list of labels before the observer
+chooses frames. Applying $S$ to all four arguments shifts the output
+by one place. Applying the same shift to the frame list makes the
+serialized block rotate by exactly $20w$ octets. If frames are resampled
+instead, only the corresponding character rows are guaranteed to rotate.
+The replay in Appendix~\ref{app:block} uses distinct frames so that a
+shift of labels without a shift of frames can be detected.
+
+\paragraph{A check on repeated characters.}
+For the separating instance, two different slots have the same phase
+with probability $1/13$ by Proposition~B.1. The expected number of
+unordered pairs with matching character rows is therefore
+$\binom{13}{2}/13=6$. If both direction and phase are compared as
+labels before encoding, the corresponding expectation is three.
+Linearity of expectation suffices for both counts. Neither calculation
+requires independence of events attached to overlapping pairs.
+
+\page
+\section{A complete deterministic replay}\label{app:block}
+Use the parameters of Section~\ref{sec:kat} and give the receiver the
+following two strings in increasing slot order. In each string the letter
+number $n$ decodes to $(n\bmod13,\lfloor n/13\rfloor)$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Selected transfer letters $(x_j,e_j)$ & \texttt{ROTATIONSHEET}\\
+Public starting letters $(v_j,d_j)$ & \texttt{THIRTEENMARKS}\\\bottomrule
+\end{tabular}
+\end{center}
+No sender data are needed once these selections have been made. Instead
+of sampling observer frames, take the following product of two shears,
+with all entries reduced modulo 53:
+\[
+ H_j=\begin{pmatrix}1&j\\0&1\end{pmatrix}
+      \begin{pmatrix}1&0\\j+1&1\end{pmatrix}
+     =\begin{pmatrix}1+j(j+1)&j\\j+1&1\end{pmatrix}.
+\]
+For each slot, conjugate the five entries of $\tuple_{k_j}$ by
+$H_jN^{h_j}$, in that order of factors. The direction bit in this
+exponent is the \emph{output} direction.
+
+\begin{table}[H]\centering
+\caption{One complete block. The middle columns precede serialization.
+The last column gives all twenty octets of a slot.}\label{tab:replay}
+\begin{tabular}{@{}rrrrcl@{}}\toprule
+$j$&$m_j$&$k_j$&$h_j$& Letter & Canonical record in hexadecimal\\\midrule
+0&9&3&0&D&\texttt{0d280928181d0d1d000134000232253312200a09}\\
+1&0&6&1&T&\texttt{1618231f03211b320828052d040d0f3112192e08}\\
+2&2&7&1&U&\texttt{0733192e0a2f082b1615281f0a14282b0e03190d}\\
+3&5&9&1&W&\texttt{0f142f260221283318041c1d170f001e101a150b}\\
+4&10&4&0&E&\texttt{010f0e3403131332130d11220623052f0d042a0d}\\
+5&9&0&0&A&\texttt{15201020152e3020180c1b1d0c1c1b2902133219}\\
+6&11&7&1&U&\texttt{100c2425162f131f0726152e1a2b141b17041103}\\
+7&12&12&0&M&\texttt{0a071f2b0d2809280e050327172e001e120d0b08}\\
+8&2&3&1&Q&\texttt{000a25000a14282b0b27272a1301092216132a05}\\
+9&3&3&0&D&\texttt{19041d1c0b31042a05201d300b08332a0b092b10}\\
+10&12&3&1&Q&\texttt{151a24200c0e0129050309301805211d061e0d15}\\
+11&11&8&0&I&\texttt{0d2321280e1b1e271906251c0a0d212b1008000a}\\
+12&5&0&0&A&\texttt{0e2a2a270f0c2b26031f27320c320d291a250f01}\\
+\bottomrule\end{tabular}
+\end{table}
+For slot zero the selected R, O and T at offsets $0,1,4$ give phases
+$4,1,6$. Therefore $m_0=4+3-24=9$ in $\F_{13}$. Both R and the starting
+T reverse direction, so $h_0=0$ and $k_0=9-6=3$. The result is D.
+In the last slot the offsets wrap to positions zero and three.
+
+\paragraph{Byte-level comparison.}
+Concatenate the decoded octets in the last column, without separators,
+labels or a terminating newline. The SHA-256 digest of these 260 octets is
+\begin{center}
+\texttt{4006443dc97ab4cf19ae47e2ca21c57be92dfe695c592eb634f51707d3a18a3b}
+\end{center}
+This checksum covers the frame convention and the independent sign
+choice at every mark. It is a reproducibility aid for this fixed tape.
+
+\page
+\section{Operation counts and independent checks}\label{app:cost}
+We give straight-line counts so that a field implementation can be
+compared with a literal interpretation of the formulas. A matrix product
+below means a dense product of two $2$ by $2$ matrices over $K$. We
+count a square as one product and use no shortcuts for scalar inputs.
+The counts exclude parsing, comparisons and storage.
+
+\subsection{Building and reading one record}
+Precompute the thirteen pairs $(A_k,B_k)$ by iterating conjugation by
+$U$. This takes four products per step for twelve steps beyond the given
+pair. A separate thirteenth step checks return to the original lifts.
+The stationary three marks are shared by every row. In a live round,
+form $F=H_jN^{h_j}$ by scaling its first column if needed. Compute
+$F^{-1}=N^{-h_j}H_j^{-1}$ using the adjugate of $H_j$ and the stored
+inverse of $\nu$. A literal conjugation then costs two products per mark.
+
+\begin{table}[H]\centering
+\caption{Dense matrix products in the reference procedure. The two
+initialization rows are paid once for the entire family.}
+\begin{tabularx}{\linewidth}{@{}Xrl@{}}\toprule
+Operation & Products & Multiplicity\\\midrule
+Fill the twelve remaining pairs &48&once\\
+Check the return step &4&once\\\midrule
+Apply the combined frame to five marks &10&per emitted record\\
+Square four half-turn lifts &4&per read record\\
+Evaluate $T^{13}$ via $T^2,T^3,T^6,T^{12},T^{13}$ &5&per read record\\
+Multiply the five marks in order &4&per read record\\\bottomrule
+\end{tabularx}
+\end{table}
+For thirteen slots the emission subtotal is 130 products. Reading all
+slots costs 169 products, plus the determinant and character calculations.
+Each dense product takes eight scalar multiplications and four additions.
+The count for the character calculation appears in
+Section~\ref{sec:compare}. Its four short dot products do not require
+four full matrix products.
+
+\subsection{Separating checks by representation}
+\paragraph{Coefficients.}
+Construct the six matrices using \eqref{eq:conversion} and
+Table~\ref{tab:quat}. Verify their determinants and $U=AB$ before
+any sign normalization. This tests the quaternion convention.
+
+\paragraph{Characters.}
+For $k=0,\ldots,12$ compare the first column of Table~\ref{tab:chars}
+with $(-2u^{2k}-u^{-2k})^2$. Compare the last two columns with the
+shifted first two. Both tests use the published field elements alone.
+
+\paragraph{Bytes.}
+Recreate Table~\ref{tab:replay} in order. For a second run rotate both
+input strings and the frame list by one step. Move the first twenty
+octets of the first run to its end before comparing the runs. This
+last check is insensitive to the choice of the initial slot name.

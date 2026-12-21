@@ -1,0 +1,126 @@
+\page
+\section{The transfer experiment}\label{sec:experiment}
+We use an ideal random oblivious transfer as in the input-free formulation
+of \cite{roted}, with a declared finite alphabet. In each call the sender
+receives two independent uniform letters $M_0,M_1$. The receiver obtains
+$(b,M_b)$ for a fresh independent fair bit $b$. The two letters may agree.
+Replacing the alphabet by a bit string and reducing an integer modulo 26
+would change the distribution unless the sampler rejected the excess.
+
+\paragraph{Roles.}
+The sender keeps the two columns of letters. A receiver with thirteen
+selected letters constructs a block for a third party, the observer.
+The observer has a reference tuple and the public marks. The observer
+can request comparisons of records. This experiment deliberately separates
+transfer from publication. The ideal interface specifies no guarantee
+about any value the receiver elects to publish afterwards.
+
+\transferfigure
+\begin{algorithm}[H]
+\caption{Block formation at the receiver}\label{alg:form}
+\begin{algorithmic}[1]
+\Require Selected letters $(x_j,e_j)$, public starting letters $(v_j,d_j)$,
+reference $\tuple_0$, nonsquare $\nu$
+\Ensure Thirteen ordered records with fresh observer frames
+\For{$j=0,\ldots,12$}
+ \State $m_j\gets x_j+3x_{j+1}-4x_{j+4}$ in $\F_{13}$, with cyclic indices
+ \State $k_j\gets m_j+(-1)^{e_j}v_j$ in $\F_{13}$
+ \State $h_j\gets e_j+d_j$ in $\F_2$
+ \State $Y_j\gets L(k_j,h_j)$ using \eqref{eq:twist}
+ \State Sample $H_j$ independently and uniformly in $\SL(K)$
+ \State $Z_j\gets\ad(H_j)Y_j$
+\EndFor
+\State \Return $(\operatorname{Pack}(Z_j))_{j=0}^{12}$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{proposition}[Action correctness]\label{prop:action}
+In slot $j$ the recorded label acts on a polygon vertex as the starting
+letter followed by the selected direction and mixed translation.
+This holds for every choice of frames and every transfer tape.
+\end{proposition}
+\begin{proof}
+Write $[k,e](z)=k+(-1)^e z$ just in this proof. Composition gives
+\[
+ [m_j,e_j]([v_j,d_j](z))=
+ m_j+(-1)^{e_j}v_j+(-1)^{e_j+d_j}z .
+\]
+These are precisely lines 3 and 4. The frame changes leave the marked
+orbit unchanged. The identity concerns labels before encoding and does
+not assert that multiplying two transport tuples realizes composition.
+\end{proof}
+
+\paragraph{Static and live data.}
+The static part consists of the five reference matrices, the generator
+order, $N$ and the field parameters. A live round supplies the starting
+letters and fresh transfer outputs. A party working from a saved tape
+can replay a round by recording the frames as well. Resampling the frames
+can give a different byte string with the same character row in each slot.
+In particular a bytewise comparison is too strict for replay with fresh
+frames.
+
+\page
+\section{The cyclic mixing operator}\label{sec:mixer}
+Let $S$ be the shift $(Sx)_j=x_{j+1}$ and set
+\[
+ M=I+3S-4S^4,\qquad V_0=\{w\in\F_{13}^{13}:\textstyle\sum_j w_j=0\}.
+\]
+We study the translations $m=Mx$ before the public starting letters are
+applied. Conditioning on the choices $b_j$ leaves the selected letters
+independent and uniform. Conditioning also on their directions leaves the
+phase vector uniform in $\F_{13}^{13}$.
+
+\begin{lemma}[Local views]\label{lem:local}
+Every pair of distinct output positions is uniform on $\F_{13}^2$.
+\end{lemma}
+\begin{proof}
+The nonzero positions in row $j$ form the translate $j+\{0,1,4\}$.
+A nonzero translation fixing this set would generate the entire cyclic
+group, an impossibility for a set of size three. The two rows thus have
+different supports and cannot be proportional. Their linear map onto
+two coordinates has constant fibre size $13^{11}$.
+\end{proof}
+
+\begin{proposition}[Block count]\label{prop:rank}
+The mixed translation is uniform on $V_0$. Each attainable block has
+thirteen preimages.
+\end{proposition}
+\begin{proof}
+The row and column sums vanish. On the integral cyclic module, write
+\[
+ f(X)=1+3X-4X^4=(1-X)g(X),\qquad
+ g(X)=1+4X+4X^2+4X^3 .
+\]
+The quotient by the constant vectors has presentation
+$\Z[X]/(\Phi_{13})$, where $\Phi_{13}=1+X+\cdots+X^{12}$.
+Since $\Phi_{13}$ is irreducible over $\mathbb Q$ and $\deg g=3$,
+multiplication by $g$ has full rank on this quotient. The primitive
+integral relation $1-X$ accounts for the constant mode. The quotient
+has a monic defining relation and a free integral basis, so after
+specializing that basis at $13$ the complementary factor still has full
+rank. Thus $M$ has rank twelve. The claim follows from rank-nullity
+and uniformity of the selected phase vector.
+\end{proof}
+
+\paragraph{Why order matters.}
+The starting translations are added \emph{after} mixing and with their
+individual direction signs. For example, if $x$ is constant and only
+$v_0$ is nonzero, the resulting phases are zero outside position zero.
+Mixing the starting letters together with the transfer outputs would
+instead affect positions $0,9,12$. This distinction persists when the
+two directions at every other position are identical.
+
+\begin{table}[H]\centering
+\caption{One impulse at the origin. Indices increase from left to right.
+Entries are ordinary representatives of elements of $\F_{13}$.}
+\begin{tabular}{@{}l*{13}{r}@{}}\toprule
+$j$&0&1&2&3&4&5&6&7&8&9&10&11&12\\\midrule
+$x_j$&1&0&0&0&0&0&0&0&0&0&0&0&0\\
+$(Sx)_j$&0&0&0&0&0&0&0&0&0&0&0&0&1\\
+$(S^4x)_j$&0&0&0&0&0&0&0&0&0&1&0&0&0\\
+$m_j$&1&0&0&0&0&0&0&0&0&9&0&0&3\\\bottomrule
+\end{tabular}
+\end{table}
+The impulse is also a convenient test of the convention for $S$. A
+transposed implementation moves the nonzero off-origin entries to
+positions one and four and still passes the sum check.

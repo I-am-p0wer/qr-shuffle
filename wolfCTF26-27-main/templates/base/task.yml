@@ -1,0 +1,17 @@
+name: __NAME__
+canonicalName: __NAME__
+category: __CATEGORY__
+authors: []
+tags: []
+difficulty: easy
+status: draft
+description: |
+descriptionJa: |
+flag:
+  type: dynamic
+  template: "__PREFIX__{example_{{dynamic}}}"
+attachment:
+  enabled: __ATTACH__
+  dynamic: __DYNAMIC__
+remote:
+  enabled: __REMOTE__

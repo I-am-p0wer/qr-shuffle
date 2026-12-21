@@ -1,0 +1,192 @@
+\title{SuperOT\\[3pt] \large Dihedral Rotations on a Five-Point Orbifold\\
+\large with Random Oblivious Transfer}
+\author{The Thirteenth Seminar\\[-2pt]\small WolfCTF 26--27 \quad Fictional research manuscript}
+\date{}
+\maketitle
+\begin{abstract}
+A cyclic shift of an alphabet of length 26 has a distinguished half-turn. An
+alphabet indexed by the symmetries of a regular tridecagon has thirteen
+reflections instead. We study how this change of alphabet affects the
+description of a rotation when every observer chooses a separate basis.
+Our construction stores a letter as a marked system of five projective
+transports. The marks come from a genus-thirteen cover and the transports
+act on the torsion of a supersingular elliptic curve. The intermediate quotient by the rotations supplies the elliptic curve itself. We give a trace
+description of the resulting records, a procedure for comparing records
+in different frames, and a block experiment driven by ideal random oblivious
+transfer. We derive a compression rule for the comparison step and a count
+of the attainable phase vectors. A worked instance over $\F_{53}$ specifies
+the order of multiplication and the byte representation of each mark.
+\end{abstract}
+
+\section{Introduction}
+Suppose two observers agree on a polygon, a starting vertex and a direction
+of travel. One records a walk by writing down its edges. The other changes
+coordinates at every vertex and records the resulting matrices. Even the
+product along an open path depends on the two endpoint frames. Which
+measurements can the observers compare without exchanging their bases?
+
+For a closed walk a change of frame acts by conjugation. This suggests
+keeping a trace. There are two complications. First, we work projectively,
+so a matrix and its negative encode the same motion. Second, the observers
+agree on an alternating pairing. An admissible basis change must preserve
+that pairing. These conventions enter at different points in the comparison
+argument.
+
+\paragraph{A rotation alphabet.}
+Write a letter as $(k,e)\in\F_{13}\times\F_2$. The letter numbered $k+13e$
+acts on a vertex $z$ by $z\mapsto k+(-1)^e z$. With zero-based numbering,
+A is the identity, B is one step forward and N reverses direction about vertex
+zero. Applying N twice restores every vertex. Applying N after B sends zero
+to $12$, whereas applying B after N sends it to $1$.
+
+\paragraph{Contributions.}
+We derive the five marks from a concrete group action, give a matrix model
+in which a separating twist has period thirteen, and describe a comparison
+procedure for the resulting marked records. We then study a cyclic linear
+map that couples thirteen otherwise independent transfer outputs. The
+examples distinguish statements about a single record from statements
+about an entire block.
+
+\paragraph{Scope.}
+The transfer primitive is ideal. We measure the algebraic effect of its
+outputs on the records and make no claim about implementing the primitive,
+computational hardness, or the confidentiality of published data. The two
+uses of the abbreviation ROT are deliberate.
+
+\input{sections/01a_conventions}
+\page
+\section{The five marks}\label{sec:marks}
+\subsection{The deck action}
+For the covering calculation we work over $\mathbb C$. The coefficient field enters only after fixing the presentation.
+Let $C$ be the smooth compact model of
+\[
+ y^2=x(x^{26}+1),\qquad \zeta=\exp(2\pi i/13).
+\]
+The double cover of the $x$-line has 27 finite branch points and a branch
+point at infinity. Hence $2g(C)-2=-4+28=24$. Define
+\begin{equation}
+ r(x,y)=(\zeta x,\zeta^7y),\qquad
+ s(x,y)=(x^{-1},y/x^{14}).
+\end{equation}
+The equality $\zeta^{14}=\zeta$ verifies the first substitution. The second
+multiplies both sides by $x^{-28}$. The maps extend across the omitted
+points, and $srs=r^{-1}$. We use $D_{13}$ for the group of order 26. The
+term reflection refers to the permutation of the vertices. Both maps on
+$C$ preserve the complex orientation.
+
+\begin{proposition}
+The quotient orbifold $\orb=[C/D_{13}]$ has signature $(0;2,2,2,2,13)$.
+\end{proposition}
+\begin{proof}
+Every nonidentity rotation fixes precisely the points above zero and
+infinity. These form one orbit under $s$. The fixed points of $s$ lie above
+$x=\pm1$. Both fibres have two points, and $x^{14}=1$ on both fibres.
+Two distinct reflections cannot share a fixed point since their product is
+a nontrivial rotation. The thirteen reflections therefore account for
+$52$ points in four orbits. If the coarse quotient has genus $h$, then
+\[
+ 24=26\left(2h-2+4(1-1/2)+(1-1/13)\right),
+\]
+which gives $h=0$. No point remains with nontrivial stabilizer.
+\end{proof}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Latex,scale=.91]
+\draw[gray] (0,0) circle(1.47);
+\foreach \j in {0,...,12}{
+ \fill (90-360*\j/13:1.47) circle(1.6pt);
+ \node[font=\scriptsize] at (90-360*\j/13:1.81) {\j};}
+\draw[dashed] (0,-1.6)--(0,1.52);
+\draw[->,thick] (76:1.13) arc(76:19:1.13);
+\node at (.94,.09) {$r$}; \node at (-.27,-.63) {$s$};
+\draw[->] (2.38,0)--node[above] {quotient} node[below] {$26:1$} (5.25,0);
+\begin{scope}[shift={(8.9,0)}]
+\draw (0,0) ellipse (3 and 1.52);
+\draw[densely dashed] (-3,0) arc(180:0:3 and .44);
+\draw (-3,0) arc(180:360:3 and .44);
+\foreach \x/\y/\n in {-2/.32/a,-.95/1/b,.95/1/c,2/.32/d,0/-.88/t}{
+ \fill (\x,\y) circle(2pt) node[above=2pt] {$\n$};}
+\draw (0,-.88) circle (.13);
+\end{scope}
+\end{tikzpicture}
+\caption{The dihedral action on polygon labels and the five cone
+points on the quotient. The double circle marks the order-thirteen point.
+The left diagram records vertex labels, not an embedding of $C$.}
+\end{figure}
+
+Choose a basepoint and ordered peripheral loops. The signature convention
+of \cite{sig} gives
+\begin{equation}\label{eq:gamma}
+ \Gamma=\pi_1^{\rm orb}(\orb)=
+ \langle a,b,c,d,t\mid a^2=b^2=c^2=d^2=t^{13}=abcdt=1\rangle .
+\end{equation}
+In particular $\pi_1(C)$ is a normal subgroup of index 26. Forgetting
+the marking would allow the four points of equal order to be permuted.
+Throughout this paper equality respects the five names.
+
+\input{sections/01b_tower}
+\page
+\section{The coefficient algebra}\label{sec:coeff}
+Fix a prime $p>3$ congruent to $3$ modulo $4$ and an odd prime $\ell\ne p$.
+Put $K=\F_\ell$. Our reduction of $E_0$ is defined over $\F_p$. We use $\ell\equiv1\bmod 13$. The exponent labels
+of the polygon live in $\F_{13}$ even when a matrix entry happens to be
+an integer between zero and twelve.
+
+\subsection{A torsion frame}
+On $E:y^2=x^3+x$ over $\overline{\F}_p$, choose $i^2=-1$ and put
+\[
+ \ii(x,y)=(-x,iy),\qquad \pi(x,y)=(x^p,y^p).
+\]
+Pairing $x$ and $-x$ in the quadratic character sum gives
+$\#E(\F_p)=p+1$, since $-1$ is a nonsquare. The Frobenius polynomial
+is $X^2+p$, so $E$ is supersingular. As $i^p=-i$ we have
+\[
+ \ii^2=-1,\quad \pi^2=-p,\quad \pi\ii=-\ii\pi .
+\]
+Integers on the right stand for scalar endomorphisms. The algebra on
+these generators has basis $1,\ii,\pi,\ii\pi$. Its trace-zero part
+carries the quadratic form obtained by negating the square of a pure
+element. In coordinates this reads
+\begin{equation}
+ -(b\ii+c\pi+d\ii\pi)^2=b^2+pc^2+pd^2.
+\end{equation}
+Thus the anticommutation relations of a Clifford algebra supply the
+multiplication table needed below. There is no need to enumerate a maximal
+order or evaluate an isogeny chain.
+
+\begin{lemma}\label{lem:split}
+Reduction on geometric $\ell$-torsion identifies the span over $K$ of the
+four displayed operators with $M_2(K)$.
+\end{lemma}
+\begin{proof}
+Each nonscalar basis element is conjugate to its negative under one of the
+other two, hence has trace zero. For the pairing $(X,Y)\mapsto\tr(XY)$ the
+Gram matrix of the four operators is diagonal with entries
+$2,-2,-2p,-2p$. Its determinant is nonzero in $K$. Independence and the
+dimension of $\operatorname{End}_K(E[\ell])$ give the claim.
+\end{proof}
+
+Fix a generator of the Weil pairing values. An ordered basis with this
+pairing value will be called a frame. If $J=\mat{0}{1}{-1}{0}$, then
+$H^{\mathsf T}JH=(\det H)J$. Consequently changes between frames belong
+to $\SL(K)$. After identifying opposite matrices the frame group is
+$G=\PSL(K)$. We write $[X]$ for the image of $X\in\SL(K)$.
+
+\subsection{The two meanings of order}
+For a nonscalar lift $X\in\SL(K)$ of an involution, Cayley--Hamilton gives
+$X^2=-I$ and $\tr X=0$. In particular there is no lift of order two.
+For an element of order thirteen, exactly one lift has thirteenth power
+$I$. Multiplying by $-I$ toggles that power. We use the odd-order lift
+whenever a formula explicitly requires it.
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Object & Field & Allowed operation & Retained datum\\ \midrule
+Curve $C$ & $\mathbb C$ & deck transformation & ordered marks\\
+Module $E[\ell]$ & $K$ & symplectic basis change & pairing value\\
+Transport & $K$ & projective frame change & marked orbit\\
+Alphabet & $\F_{13},\F_2$ & dihedral multiplication & phase and direction\\
+\bottomrule
+\end{tabular}
+\end{center}

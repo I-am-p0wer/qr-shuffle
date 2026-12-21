@@ -1,0 +1,48 @@
+\subsection{Putting all marks in one frame}\label{sec:tree}
+The following construction makes the cancellation in \eqref{eq:gauge}
+explicit. A rooted spanning tree is a convenient choice of paths for
+loop holonomies \cite{tree}. Choose a tree $\mathcal T_o$ in a connected
+graph with a distinguished vertex $o$. Let $R_v$ be the product on the
+unique tree path from $o$ to $v$, with $R_o=1$.
+
+\begin{algorithm}[H]
+\caption{Transport to the root of a marked graph}\label{alg:tree}
+\begin{algorithmic}[1]
+\Require A rooted tree, labels $P_{uv}$, an orientation for each edge off the tree
+\Ensure Rooted labels $B_{uv}$ for the edges off the tree
+\State $R_o\gets 1$
+\For{each tree edge $(u,v)$ in parent-before-child order}
+  \State $R_v\gets R_uP_{uv}$
+\EndFor
+\For{each oriented edge $(u,v)$ off the tree}
+  \State $B_{uv}\gets R_uP_{uv}R_v^{-1}$
+\EndFor
+\State \Return the ordered list of $B_{uv}$
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Independence of the interior frames.}
+Under \eqref{eq:gauge}, $R'_v=H_o^{-1}R_vH_v$ by induction along the
+tree. Substituting this expression into the last loop of
+Algorithm~\ref{alg:tree} gives $B'_{uv}=H_o^{-1}B_{uv}H_o$.
+Conversely, choosing $H_v=R_v^{-1}$ makes every tree edge the identity.
+Any further change of frames that leaves those edges trivial is constant
+along every tree edge, hence constant on the whole graph. This proves
+that the residual freedom is precisely simultaneous conjugation.
+
+\paragraph{A change of tree.}
+Take two parallel edges $P,Q$ from $o$ to $v$ and a loop $X$ at $v$.
+Using $P$ as tree edge gives $B=QP^{-1}$ and $Y=PXP^{-1}$. Using
+$Q$ gives $B^{-1}$ and $BYB^{-1}$. A measurement of the original loop
+must use the word $B^{-1}(BYB^{-1})B$ in the second description.
+Relabelling a tree without translating its loop words can change a mixed
+measurement even when the underlying edge data agree.
+
+\paragraph{Labels used below.}
+The five named loops are marked paths. The observer stores their
+products in the root frame, so the visible tuple has five entries even
+if the chosen graph has additional edges. The preceding converse concerns
+the full list of off-tree labels. For a partial list we claim invariance
+only for words in the retained loops.
+
+\page

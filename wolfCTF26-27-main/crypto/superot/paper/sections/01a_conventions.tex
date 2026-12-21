@@ -1,0 +1,56 @@
+\page
+\subsection{Notation and a guide to the construction}\label{sec:guide}
+We use three kinds of coordinates. A point of the covering curve has
+coordinates $(x,y)$. A vertex of the polygon has one coordinate in
+$\F_{13}$. A vector in a torsion frame has two coordinates in
+$K=\F_\ell$. Reducing a matrix entry modulo thirteen would generally
+change the problem. The link between a phase and a matrix is exponentiation
+by an integer representative of the phase.
+
+\begin{table}[H]\centering
+\caption{Objects exchanged between the geometric and arithmetic parts.}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}\toprule
+Symbol & Type & Convention\\\midrule
+$C,\ E_0$ & complex curves & Smooth compact models of the displayed equations.\\
+$D_{13}$ & group of order 26 & Multiplication means composition, right factor first.\\
+$\Gamma$ & orbifold group & Ordered loops with their product fixed.\\
+$E[\ell]$ & torsion module & Geometric points, with $\ell$ prime to the characteristic.\\
+$[X]$ & projective mark & Either determinant-one lift represents the mark.\\
+$\tuple_k$ & ordered tuple & Phase $k$ is applied only on the moving side.\\
+$L(k,e)$ & letter record & The direction bit is included before choosing a frame.\\
+$S$ & cyclic shift & The output at $j$ reads the input at $j+1$.\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\paragraph{Two multiplication conventions.}
+A polygon symmetry is a function. Applying $(v,d)$ first and then
+$(m,e)$ gives $(m+(-1)^ev,e+d)$. A path, by contrast, is a list of
+edges in traversal order. We store row vectors along it. An edge $P$
+followed by $Q$ sends $w$ to $(wP)Q$. These conventions meet only when
+we evaluate the resulting letter in the reference family. There is no
+assumed homomorphism from the alphabet to the space of tuples.
+
+\paragraph{Running example.}
+Take the starting letter B and a transfer output with direction one and
+mixed translation three. The vertex $z$ first moves to $z+1$ and then
+to $3-(z+1)=2-z$. Thus the recorded letter has phase two and direction
+one, namely P in our numbering. Table~\ref{tab:chars} predicts the row
+$(37,9,52,15)$ for its four measurements. The direction does not enter
+this particular table lookup.
+
+\paragraph{Organization.}
+Sections~\ref{sec:marks} and~\ref{sec:coeff} construct the surface and
+its coefficient algebra. Section~\ref{sec:transport} treats basis changes
+on paths. Sections~\ref{sec:twist} and~\ref{sec:compare} give a period
+argument and a comparison rule. The block experiment and its wire
+representation occupy Sections~\ref{sec:experiment}--\ref{sec:kat}.
+Appendices~\ref{app:signs} and~\ref{app:cov} develop two consistency
+checks. Appendices~\ref{app:block} and~\ref{app:cost} give a complete
+replay and a count of the operations it requires.
+
+\paragraph{A convention on fields.}
+We first compute a quotient over $\mathbb C$ and exhibit an integral
+equation for the intermediate elliptic curve. Only that equation is
+reduced modulo $p$. All assertions about topological loops refer to the
+complex cover. In particular, we need no identification of topological
+paths with paths on the finite set of rational points.

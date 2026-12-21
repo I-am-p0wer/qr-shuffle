@@ -1,0 +1,54 @@
+\page
+\subsection{When a single word separates the phases}\label{sec:single}
+A lookup over thirteen rows is short. A closed expression for the same
+test explains when a changed reference tuple would introduce a collision.
+Take the diagonal basis of Lemma~\ref{lem:period} and write
+\[
+ A=\begin{pmatrix}0&\alpha\\-\alpha^{-1}&0\end{pmatrix},\qquad
+ C=\begin{pmatrix}c&b\\d&-c\end{pmatrix},\qquad
+ H=\langle u^2\rangle\subset K^\times .
+\]
+Here $bd\ne0$ and $c^2+bd=-1$. The first lift after a twist has
+off-diagonal entries $\alpha t$ and $-\alpha^{-1}/t$ for $t=u^{2k}$.
+Consequently, with $r_0=\alpha d$ and $s_0=-b/\alpha$, we have
+\begin{equation}\label{eq:laurent}
+ \chi_{ac}(\tuple_k)=(r_0t+s_0/t)^2,\qquad t\in H.
+\end{equation}
+
+\begin{proposition}[One-word separation]\label{prop:single}
+The function in \eqref{eq:laurent} is injective on $H$ if and only if
+$s_0/r_0\notin H\cup(-H)$. Otherwise it takes precisely seven values.
+\end{proposition}
+\begin{proof}
+For $t,v\in H$ subtract the two squared expressions and factor the result:
+\[
+ (t-v)(t+v)
+ \left(r_0-\frac{s_0}{tv}\right)
+ \left(r_0+\frac{s_0}{tv}\right).
+\]
+As $-1\notin H$, two different inputs collide exactly when $tv$ equals
+one of $s_0/r_0$ and $-s_0/r_0$. At most one of these elements belongs
+to $H$. If one does, call it $\eta$. The fibres are then the orbits of
+$t\mapsto\eta/t$. Squaring is bijective in a cyclic group of odd order,
+so there is one fixed point. The remaining twelve elements form six pairs.
+\end{proof}
+
+\paragraph{Two instances in the same field.}
+In Section~\ref{sec:kat}, $r_0=-2$ and $s_0=-1$. Every element of
+$H\cup(-H)$ is a square in $\F_{53}$, since $-1=23^2$. But $1/2$ is a
+nonsquare, so the first column alone distinguishes the phases. To see the
+other case, keep $A,U$ fixed and replace only the test matrix $C$ in
+\eqref{eq:laurent} by $\mat{0}{1}{-1}{0}$. Then $s_0/r_0=1$ and the
+inputs $t$ and $t^{-1}$ coincide in the measurement. This second example
+tests a single word and makes no assertion about a completed five-tuple.
+
+\paragraph{Why retain four words?}
+The other columns test different operations. Replacing $A$ by $B$ tests
+which side of the seam was used. Replacing $C$ by $D$ tests the ordering
+of the stationary marks. In the worked instance $B=-AU$, so its upper
+entry is $-u^{-1}$ times that of $A$. Since $2\cdot6=-1\bmod13$,
+the last two columns reproduce the first two with the row index increased
+by six modulo thirteen. This supplies a check independent of the order in which the rows
+were generated.
+
+\fiberfigure

@@ -1,0 +1,66 @@
+\page
+\subsection{From quaternion coefficients to transport matrices}\label{sec:basis}
+The split algebra in Lemma~\ref{lem:split} permits two independent
+descriptions of a record. One uses the multiplication rules of $\ii$
+and $\pi$. The other uses matrices. We specify the change of coordinates
+explicitly to make comparison possible without a choice of software for
+elliptic curves. For background on reduced norms see \cite{voight}.
+
+\begin{lemma}\label{lem:coordinates}
+Suppose $p\equiv-1\bmod\ell$. There is a basis of $E[\ell]$ in which
+\[
+ \ii=J=\mat{0}{1}{-1}{0},\qquad
+ \pi=P=\mat{1}{0}{0}{-1},\qquad
+ \ii\pi=JP=\mat{0}{-1}{-1}{0}.
+\]
+For this basis we take its own pairing value as the reference generator.
+\end{lemma}
+\begin{proof}
+Write endomorphisms on columns for this basis calculation. The minimal
+polynomial of $\pi$ divides $X^2-1$ and both eigenvalues occur since
+$\tr\pi=0$ on the module. Take a nonzero vector $v$ on the positive
+eigenline. Anticommutation puts $-\ii v$ on the negative eigenline.
+The ordered pair $(v,-\ii v)$ gives the displayed matrices since
+$\ii^2=-1$. Nondegeneracy of the Weil pairing makes its value on a
+basis a generator \cite{sutherland}. Subsequent changes of basis retain
+that generator.
+\end{proof}
+After fixing these matrices we use them as edge labels acting on rows.
+A reversed traversal always takes the inverse of a label. No transpose
+is inserted in a stored word.
+
+\paragraph{Conversion in either direction.}
+For $Q=a+b\ii+c\pi+d\ii\pi$, write $X$ for the matrix in this basis. Then
+\begin{equation}\label{eq:conversion}
+ X=\begin{pmatrix}a+c&b-d\\-b-d&a-c\end{pmatrix},
+ \quad
+ 2(a,b,c,d)=(X_{11}+X_{22},X_{12}-X_{21},
+ X_{11}-X_{22},-X_{12}-X_{21}).
+\end{equation}
+Direct multiplication gives $\det X=a^2+b^2-c^2-d^2$. This agrees
+with the reduced norm $a^2+b^2+pc^2+pd^2$ in $K$. Reversing the order
+of the last two generators would change the sign of $d$.
+
+\begin{table}[H]\centering
+\caption{Quaternion coordinates for the unencoded lifts in
+Section~\ref{sec:kat}. Each norm is one in $\F_{53}$.}\label{tab:quat}
+\begin{tabular}{@{}lrrrr@{\qquad}lrrrr@{}}
+\toprule
+Lift & $a$ & $b$ & $c$ & $d$ & Lift & $a$ & $b$ & $c$ & $d$\\\midrule
+$A$ &0&1&0&0 & $D$&0&46&1&43\\
+$B$ &0&40&0&50 & $T$&13&48&43&27\\
+$C$ &0&28&1&27 & $U$&13&0&3&0\\\bottomrule
+\end{tabular}
+\end{table}
+For instance $B=40J+50JP$ has off-diagonal entries $-10$ and $-90$,
+which reduce to $43$ and $16$. Also $AB=-40I-50P$ has diagonal
+entries $16$ and $10$. These computations check the orientation of the
+product $AB$ without using any entry of the character table.
+
+\paragraph{Changing the sign of the auxiliary square root.}
+The substitution $i\mapsto-i$ on the curve replaces $\ii$ by $-\ii$.
+In the fixed basis the same matrix then has coefficients $(a,-b,c,-d)$
+relative to the new generators. Rebuilding the basis from the same $v$
+instead changes the second vector to its negative. These operations
+have different effects on the displayed coefficients. To reproduce the
+table we keep both the original generators and the ordered basis fixed.

@@ -1,0 +1,40 @@
+name: SuperOT
+canonicalName: superot
+category: crypto
+authors: []
+tags: [elliptic-curves, quaternions, algebra]
+difficulty: evil
+status: draft
+description: |
+  I accidentally turned ROT13 into my PhD thesis.
+  Read the paper critically. Its worked example uses matrices. The live
+  experiment follows chall.sage and sends points instead. Use all six
+  blocks of one JSON line to reconstruct the flag locally.
+  The word has 52 printable ASCII characters (0x20–0x7e), including possible
+  leading and trailing spaces. Each extension is a 676-bit value in hex.
+  The live curve uses a 505-bit prime and points of order 1,099,511,627,293.
+  Use the parameters in chall.sage for the live instance.
+  Allow at least 1 MiB for the JSON line.
+  Each point uses four 64-byte big-endian components, encoded in hex.
+  Send only the flag, followed by a newline.
+  Use the same connection. Reconnecting changes both the parameters and the flag.
+descriptionJa: |
+  ROT13を実装していたら博士論文になってしまった。
+  論文の例では行列が手に入る。本番で届くのは楕円曲線上の点だ。
+  論文を吟味し、chall.sage と JSON 1行分の全6ブロックから
+  手元でフラグを復元せよ。word は印字可能なASCII（0x20〜0x7e）の52文字。
+  先頭と末尾の空白も含む。extensions の各値は676ビットの16進表記。
+  本番では505ビットの素数と位数1,099,511,627,293の点を使う。
+  パラメータは chall.sage を参照すること。JSON 1行の受信上限は1 MiB以上にすること。
+  各点は64バイトの成分4個をビッグエンディアンで並べた16進表記。
+  送るのはフラグと改行だけ。
+  同じ接続に回答すること。再接続するとパラメータも正解のフラグも変わる。
+flag:
+  type: dynamic
+  template: "wolfctf{superot_{{dynamic}}}"
+  length: 64
+attachment:
+  enabled: true
+  dynamic: false
+remote:
+  enabled: true

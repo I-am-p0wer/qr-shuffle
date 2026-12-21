@@ -1,0 +1,47 @@
+\newcommand{\framefigure}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Latex, every node/.style={font=\small}]
+\foreach \x/\n in {0/A,2/B,4/C,6/D,8/T}{
+  \node (u\n) at (\x,0) {$\n$};
+  \node (d\n) at (\x,-1.25) {$\n'$};
+  \draw[->] (u\n)--(d\n);}
+\draw[dashed,rounded corners] (-.54,.35) rectangle (2.54,-1.65);
+\node[above] at (1,.38) {moving};
+\node[above] at (6,.38) {stationary};
+\draw (3.03,.38)--(3.03,-1.65);
+\node[fill=white] at (0,-.62) {$U^k$};
+\node[fill=white] at (2,-.62) {$U^k$};
+\foreach \a in {4,6,8}{\node[fill=white] at (\a,-.62) {$I$};}
+\end{tikzpicture}
+\caption{Conjugators for a change of phase. A change of observer would
+put the same conjugator above all five output marks.}
+\end{figure}}
+\newcommand{\fiberfigure}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Latex,font=\small]
+\foreach \j in {0,...,12}{
+ \node (s\j) at (\j*.89,0) {$\j$};
+ \fill (\j*.89,-.24) circle (1.2pt);}
+\foreach \j in {1,...,6}{
+  \draw[gray] (\j*.89,-.24) .. controls +(0,-1.38+.17*\j)
+  and +(0,-1.38+.17*\j) .. ({(13-\j)*.89},-.24);}
+\draw (0,-.24) circle (.10);
+\end{tikzpicture}
+\caption{Fibres of the auxiliary measurement with $s_0/r_0=1$.
+The indices $k$ and $13-k$ give the same value. The isolated index zero
+is the unique fixed point.}
+\end{figure}}
+\newcommand{\transferfigure}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Latex, font=\small]
+\foreach \x/\t in {0/Sender,4/Ideal transfer,8.7/Receiver,13/Observer}{
+ \node at (\x,.27) {\t};
+ \draw[gray,dashed] (\x,0)--(\x,-2.04);}
+\draw[->] (4,-.54)--node[above] {$M_0,M_1$} (0,-.54);
+\draw[->] (4,-.54)--node[above] {$(b,M_b)$} (8.7,-.54);
+\node[align=center,fill=white] at (8.7,-1.10) {collect 13 letters};
+\draw[->] (8.7,-1.85)--node[above] {13 records} (13,-1.85);
+\end{tikzpicture}
+\caption{The first two arrows belong to one ideal call. The receiver
+publishes once per block after mixing and choosing frames.}
+\end{figure}}

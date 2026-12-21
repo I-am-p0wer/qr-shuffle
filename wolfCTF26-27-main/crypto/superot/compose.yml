@@ -1,0 +1,7 @@
+services:
+  superot:
+    build: ./challenge
+    environment:
+      ROUND_SECONDS: ${ROUND_SECONDS:-1800}
+    ports:
+      - "${SUPEROT_PORT:-31337}:31337"
