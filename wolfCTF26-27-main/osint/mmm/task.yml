@@ -1,0 +1,17 @@
+name: mmm
+canonicalName: mmm
+category: osint
+authors: []
+tags: []
+difficulty: easy
+status: draft
+description: |
+descriptionJa: |
+flag:
+  type: dynamic
+  template: "wolf{example_{{dynamic}}}"
+attachment:
+  enabled: true
+  dynamic: false
+remote:
+  enabled: false
